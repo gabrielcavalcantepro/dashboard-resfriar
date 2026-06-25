@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <title>Dashboard — Resfriar</title>
+
+  <!-- Fontes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       TELA DE LOGIN
+       ===================================================== -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="login-logo" id="login-avatar">
+        <img id="login-avatar-img" class="avatar-img" alt="">
+        <span class="avatar-letra">R</span>
+      </div>
+      <h1 class="login-titulo">Resfriar</h1>
+      <p class="login-sub">Dashboard de Métricas — Acesso Restrito</p>
+
+      <form class="login-form" id="login-form" autocomplete="off">
+        <input
+          type="password"
+          id="login-senha"
+          class="input-senha"
+          placeholder="Digite sua senha"
+          required
+          autofocus
+        >
+        <div class="login-erro" id="login-erro">
+          Senha incorreta. Tente novamente.
+        </div>
+        <button type="submit" class="btn-entrar">Entrar</button>
+      </form>
+      <div style="
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        opacity: 0.35;
+      ">
+        <span style="font-size: 11px; color: #fff; font-weight: 400;">
+          Criado por
+        </span>
+        <img
+          src="assets/logo.webp"
+          alt="Logo"
+          style="height: 30px; width: auto; filter: brightness(0) invert(1);"
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       DASHBOARD PRINCIPAL (oculto até login)
+       ===================================================== -->
+  <div id="dashboard" style="display:none">
+
+    <!-- HEADER FIXO -->
+    <header>
+      <div class="header-marca">
+        <div class="header-logo" id="header-avatar">
+          <img id="header-avatar-img" class="avatar-img" alt="">
+          <span class="avatar-letra">R</span>
+        </div>
+        <span class="header-nome">Resfriar</span>
+      </div>
+
+      <nav class="header-nav">
+        <button class="nav-aba ativo" data-aba="geral">Visão Geral</button>
+        <button class="nav-aba" data-aba="trafego">Tráfego</button>
+        <button class="nav-aba" data-aba="crm">CRM</button>
+        <button class="nav-aba" data-aba="instagram">Instagram</button>
+      </nav>
+
+      <div class="header-direita">
+        <span id="ultima-atualizacao"></span>
+        <button class="btn-logout" id="btn-logout">Sair</button>
+      </div>
+    </header>
+
+    <!-- SELETOR DE PERÍODO -->
+    <div id="periodo-selector">
+      <button class="btn-periodo" data-periodo="hoje">Hoje</button>
+      <button class="btn-periodo" data-periodo="ontem">Ontem</button>
+      <button class="btn-periodo ativo" data-periodo="7d">7 dias</button>
+      <button class="btn-periodo" data-periodo="15d">15 dias</button>
+      <button class="btn-periodo" data-periodo="30d">30 dias</button>
+      <button class="btn-periodo" data-periodo="mes-atual">Mês atual</button>
+      <button class="btn-periodo" data-periodo="custom">Personalizado</button>
+
+      <div id="periodo-custom">
+        <input type="date" id="data-inicio-custom" class="input-data">
+        <span style="color: var(--texto-secundario); font-size: 13px;">até</span>
+        <input type="date" id="data-fim-custom" class="input-data">
+        <button class="btn-aplicar" id="btn-aplicar-custom">Aplicar</button>
+      </div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+      <!-- ABA: VISÃO GERAL -->
+      <section id="aba-geral" class="aba-conteudo ativa">
+        <div class="secao-titulo skeleton-titulo skeleton"></div>
+        <div class="grid-cards grid-destaque">
+          <div class="card skeleton" style="height:140px"></div>
+          <div class="card skeleton" style="height:140px"></div>
+          <div class="card skeleton" style="height:140px"></div>
+          <div class="card skeleton" style="height:140px"></div>
+          <div class="card skeleton" style="height:140px"></div>
+        </div>
+        <div class="graficos-row">
+          <div class="grafico-wrapper skeleton" style="height:320px"></div>
+          <div class="grafico-wrapper skeleton" style="height:320px"></div>
+        </div>
+      </section>
+
+      <!-- ABA: TRÁFEGO -->
+      <section id="aba-trafego" class="aba-conteudo">
+        <div class="secao-titulo skeleton-titulo skeleton"></div>
+        <div class="grid-cards">
+          <div class="card skeleton" style="height:140px"></div>
+          <div class="card skeleton" style="height:140px"></div>
+          <div class="card skeleton" style="height:140px"></div>
+          <div class="card skeleton" style="height:140px"></div>
+        </div>
+      </section>
+
+      <!-- ABA: CRM -->
+      <section id="aba-crm" class="aba-conteudo">
+        <div class="secao-titulo skeleton-titulo skeleton"></div>
+        <div class="grid-cards">
+          <div class="card skeleton" style="height:140px"></div>
+          <div class="card skeleton" style="height:140px"></div>
+          <div class="card skeleton" style="height:140px"></div>
+          <div class="card skeleton" style="height:140px"></div>
+        </div>
+      </section>
+
+      <!-- ABA: INSTAGRAM -->
+      <section id="aba-instagram" class="aba-conteudo">
+        <div class="secao-titulo skeleton-titulo skeleton"></div>
+        <div class="grid-cards">
+          <div class="card skeleton" style="height:140px"></div>
+          <div class="card skeleton" style="height:140px"></div>
+          <div class="card skeleton" style="height:140px"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts na ordem correta -->
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/meta.js"></script>
+  <script src="js/instagram.js"></script>
+  <script src="js/sheets.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/auth.js"></script>
+
+</body>
+</html>

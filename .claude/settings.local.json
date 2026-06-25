@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /s /b \"C:\\\\Users\\\\gabri\\\\Desktop\\\\dashboard-lucas\")",
+      "Bash(supabase link *)",
+      "Bash(supabase status *)",
+      "Bash(supabase login *)",
+      "Bash(supabase functions *)",
+      "Bash(supabase secrets *)",
+      "Bash(find /mnt/c/Users/gabri -maxdepth 3 -name \"*.webp\" 2>/dev/null | head -20)",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\gabri\\\\Desktop\\\\dashboard-lucas\\\\assets\")"
+    ]
+  }
+}
